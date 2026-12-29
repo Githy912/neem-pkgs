@@ -1,0 +1,8 @@
+{
+  "name": "NmUnixBareMode",
+  "version": "0.1.0",
+  "description": "Neem package",
+  "architecture": "amd64",
+  "binary": "NmUnixBareMode.nmlib",
+  "sha3-512": "71d387951dd0d6dbe2b4a915a000ca32eafe916fd456519e2f5e975758756fccb3d5ed565dfcd0151e599d7f12d62063c61ef8fac88797652ba6838696f1558c"
+}
