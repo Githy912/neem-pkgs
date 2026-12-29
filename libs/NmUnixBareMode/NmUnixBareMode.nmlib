@@ -1,0 +1,45 @@
+¿ NmBareMode.nmlib — Bare metal / low-level library for Neem
+¿ ============================================================
+¿ This library provides access to low-level operations that bypass
+¿ Neem's standard safety guardrails. Use with -BareMode compiler flag.
+¿ 
+¿ WARNING: These operations are unsafe. Incorrect use can cause
+¿ memory corruption, segmentation faults, or silent data corruption.
+¿ Only use when you know exactly what you are doing.
+
+¿ --- Built-in low-level operations (compiler builtins) ---
+¿
+¿   ptr(var)      — Return the memory address of a variable as int
+¿   peek(addr)    — Read 8 bytes from address as int
+¿   poke(addr, v) — Write 8-byte value v to address
+¿
+¿ These are compiler builtins. Use them with -BareMode:
+¿   neem -BareMode program.nm
+¿
+¿ Without -BareMode, peek/poke/ptr still compile but may be
+¿ restricted by the operating system's memory protections.
+
+¿ --- Example usage ---
+¿
+¿   bring "NmBareMode"
+¿
+¿   x, 42
+¿   addr, ptr(x)        ¿ get address of x
+¿   val, peek(addr)     ¿ read value at address (42)
+¿   poke(addr, 99)      ¿ write 99 to address
+¿   show(peek(addr))    ¿ 99
+¿   show(x)             ¿ 99 (x was modified through pointer)
+
+¿ --- List access without bounds checking ---
+¿
+¿   With -BareMode, list indexing skips bounds checks:
+¿
+¿   nums, [1, 2, 3]
+¿   show(nums[0])       ¿ 1 (safe)
+¿   show(nums[99])      ¿ garbage memory (unsafe, no error)
+
+¿ --- Division without zero check ---
+¿
+¿   With -BareMode, division by zero is not checked:
+¿
+¿   show(1 / 0)         ¿ hardware exception (SIGFPE), no Neem error
